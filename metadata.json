@@ -1,0 +1,6 @@
+{
+  "name": "Sai Mehr — Home Decor & Lifestyle",
+  "description": "Sai Mehr by Deepika Oberai Sehgal — curated lamps, porcelain jars, florals, brass accents, cushions, and festive home decor in Ludhiana, Punjab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

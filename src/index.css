@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Core luxury palette */
+  --alabaster: #f8f5ef;
+  --stone: #efece5;
+  --stone-deep: #e5e0d5;
+  --obsidian: #12100e;
+  --obsidian-soft: #1a1714;
+  --ink: #171412;
+  --brass: #9e7b3b;
+  --brass-light: #c8a96b;
+  --olive: #5d6642;
+
+  /* Semantic tokens — Gallery Day (default) */
+  --bg-page: var(--alabaster);
+  --bg-surface: var(--stone);
+  --bg-elevated: #ffffff;
+  --text-primary: var(--ink);
+  --text-secondary: rgba(23, 20, 18, 0.66);
+  --text-muted: rgba(23, 20, 18, 0.46);
+  --border-hairline: rgba(23, 20, 18, 0.11);
+  --border-strong: rgba(23, 20, 18, 0.28);
+}
+
+html[data-theme="night"] {
+  --bg-page: var(--obsidian);
+  --bg-surface: var(--obsidian-soft);
+  --bg-elevated: #221e1a;
+  --text-primary: #f4efe6;
+  --text-secondary: rgba(244, 239, 230, 0.68);
+  --text-muted: rgba(244, 239, 230, 0.45);
+  --border-hairline: rgba(244, 239, 230, 0.12);
+  --border-strong: rgba(244, 239, 230, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 450ms ease, color 450ms ease;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 450ms ease, color 450ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars on horizontal filter rails while keeping touch scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle luxury micro-animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bagPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bag-pop {
+  animation: bagPop 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Editorial scroll reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 1.5px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-slide-up,
+  .animate-bag-pop {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
