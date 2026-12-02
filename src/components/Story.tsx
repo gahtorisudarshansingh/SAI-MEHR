@@ -1,6 +1,7 @@
 import { STORE_PHOTOS } from '../data/pngAssets';
 import { useInView } from '../hooks/useInView';
 import { SafePhoto } from './SafeImage';
+import { PetalAccent } from './PetalAccent';
 
 // PLACEHOLDER STATS: replace with real Sai Mehr milestones before launch.
 const PLACEHOLDER_STATS = [
@@ -8,28 +9,6 @@ const PLACEHOLDER_STATS = [
   { label: 'Curated Objects In-Store', value: '450+' },
   { label: 'Signature Collections', value: '09' },
   { label: 'Residences Styled', value: '1,800+' },
-] as const;
-
-// PLACEHOLDER TESTIMONIALS: replace with real Sai Mehr client quotes before launch.
-const PLACEHOLDER_TESTIMONIALS = [
-  {
-    quote:
-      'Every lamp and ginger jar we chose at Sai Mehr gave our drawing room the patina of a home collected over decades rather than furnished in a week.',
-    author: 'Meera & Harpreet S.',
-    context: 'Living Room Refresh · Ludhiana',
-  },
-  {
-    quote:
-      'Deepika has an extraordinary instinct for proportion and evening light. She composed our foyer console in twenty minutes and every guest notices it first.',
-    author: 'Ritika K.',
-    context: 'Console Styling & Private Gifting',
-  },
-  {
-    quote:
-      'The everlasting botanicals and embroidered textiles look serene season after season. It is our first stop ahead of every Diwali gathering.',
-    author: 'Ananya G.',
-    context: 'Annual Festive Styling Client',
-  },
 ] as const;
 
 interface StoryProps {
@@ -44,9 +23,10 @@ export function Story({ onOpenLightbox }: StoryProps) {
       id="story"
       ref={ref}
       aria-labelledby="story-heading"
-      className="relative z-10 bg-[var(--bg-page)] text-[var(--text-primary)] py-24 sm:py-32 transition-colors duration-500"
+      className="relative z-10 bg-[var(--bg-page)] text-[var(--text-primary)] py-24 sm:py-32 transition-colors duration-500 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+      <PetalAccent variant="story" />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         {/* Asymmetric Editorial Spread */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Clean Architectural Boutique Portrait */}
@@ -120,41 +100,6 @@ export function Story({ onOpenLightbox }: StoryProps) {
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Unboxed Editorial Client Reflections */}
-        <div className="mt-20 sm:mt-24">
-          <p className="text-[11px] tracking-[0.24em] uppercase text-[var(--brass)] mb-8">
-            From Homes We Have Styled
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
-            {PLACEHOLDER_TESTIMONIALS.map((item, idx) => (
-              <figure
-                key={item.author}
-                className={`py-8 md:py-2 flex flex-col justify-between gap-7 ${
-                  idx === 0
-                    ? 'md:pr-10'
-                    : idx === 1
-                      ? 'md:px-10'
-                      : 'md:pl-10'
-                }`}
-              >
-                <blockquote className="font-display text-[21px] sm:text-[23px] font-light leading-[1.45] text-[var(--text-primary)]">
-                  &ldquo;{item.quote}&rdquo;
-                </blockquote>
-
-                <figcaption>
-                  <p className="text-[13px] font-medium tracking-[0.04em] text-[var(--text-primary)]">
-                    {item.author}
-                  </p>
-                  <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-[var(--text-muted)]">
-                    {item.context}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
       </div>
     </section>

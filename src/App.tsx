@@ -7,10 +7,12 @@ import { ProductGrid } from './components/ProductGrid';
 import { LookbookSection } from './components/LookbookSection';
 import { FestiveBand } from './components/FestiveBand';
 import { Story } from './components/Story';
+import { ReviewsSection } from './components/ReviewsSection';
 import { Visit } from './components/Visit';
 import { Footer } from './components/Footer';
 import { QuickView } from './components/QuickView';
 import { CartDrawer } from './components/CartDrawer';
+import { CheckoutModal } from './components/CheckoutModal';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { ChatWidget } from './components/ChatWidget';
 import { GlobalChrome } from './components/GlobalChrome';
@@ -24,6 +26,7 @@ export default function App() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [conciergeOpen, setConciergeOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   // Sync data-theme on <html>
   useEffect(() => {
@@ -102,8 +105,11 @@ export default function App() {
           {/* Ceremonial Festive Capsule */}
           <FestiveBand onShopFestive={handleSelectCategoryAndScroll} />
 
-          {/* The Atelier Story & Client Reflections */}
+          {/* The Atelier Story */}
           <Story onOpenLightbox={setLightboxIndex} />
+
+          {/* Dedicated Google & Verified Client Reviews Section */}
+          <ReviewsSection theme={theme} />
 
           {/* Visit the Ludhiana Boutique */}
           <Visit
@@ -123,7 +129,17 @@ export default function App() {
         />
 
         {/* Slide-Over Shopping Bag Drawer */}
-        <CartDrawer theme={theme} />
+        <CartDrawer
+          theme={theme}
+          onProceedToCheckout={() => setCheckoutOpen(true)}
+        />
+
+        {/* Delivery Address & Online Payment Checkout Modal (Razorpay & UPI) */}
+        <CheckoutModal
+          isOpen={checkoutOpen}
+          theme={theme}
+          onClose={() => setCheckoutOpen(false)}
+        />
 
         {/* Full-Resolution Boutique Gallery Lightbox */}
         <GalleryLightbox

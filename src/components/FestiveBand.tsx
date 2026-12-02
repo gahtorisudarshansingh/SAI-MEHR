@@ -1,6 +1,7 @@
 import type { Category } from '../data/products';
 import { STORE_PHOTOS } from '../data/pngAssets';
 import { SafePhoto } from './SafeImage';
+import { PetalAccent } from './PetalAccent';
 
 interface FestiveBandProps {
   onShopFestive: (category: Category) => void;
@@ -11,9 +12,10 @@ export function FestiveBand({ onShopFestive }: FestiveBandProps) {
     <section
       id="festive"
       aria-labelledby="festive-heading"
-      className="relative z-10 bg-[#15110e] text-[#f4efe6] py-24 sm:py-32 border-y border-white/10"
+      className="relative z-10 bg-[#15110e] text-[#f4efe6] py-24 sm:py-32 border-y border-white/10 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <PetalAccent variant="festive" />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left: Editorial Festive Narrative */}
         <div className="lg:col-span-5">
           <p className="text-[11px] tracking-[0.24em] uppercase text-[#c8a96b]">

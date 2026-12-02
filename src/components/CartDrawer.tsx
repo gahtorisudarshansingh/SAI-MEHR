@@ -8,9 +8,10 @@ import {
 
 interface CartDrawerProps {
   theme: 'day' | 'night';
+  onProceedToCheckout: () => void;
 }
 
-export function CartDrawer({ theme }: CartDrawerProps) {
+export function CartDrawer({ theme, onProceedToCheckout }: CartDrawerProps) {
   const {
     items,
     count,
@@ -245,23 +246,36 @@ export function CartDrawer({ theme }: CartDrawerProps) {
               </div>
 
               <p className="text-[12px] text-[var(--text-muted)]">
-                Delivery &amp; final piece availability are confirmed directly by our Ludhiana boutique.
+                Pay online via Razorpay or UPI with your delivery address, or copy the summary for our Ludhiana boutique.
               </p>
+
+              <button
+                type="button"
+                data-testid="proceed-checkout-btn"
+                onClick={() => {
+                  closeCart();
+                  onProceedToCheckout();
+                }}
+                className="w-full inline-flex items-center justify-center py-4 px-6 bg-[var(--text-primary)] text-[var(--bg-page)] text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-[var(--brass)] hover:text-white transition-colors cursor-pointer"
+              >
+                Proceed to Online Checkout
+              </button>
 
               {waOrderUrl ? (
                 <a
                   href={waOrderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center py-4 px-6 bg-[var(--text-primary)] text-[var(--bg-page)] text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-[var(--brass)] hover:text-white transition-colors"
+                  className="w-full inline-flex items-center justify-center py-3.5 px-6 border border-[var(--border-strong)] text-[var(--text-primary)] text-[11px] tracking-[0.18em] uppercase font-medium hover:bg-[var(--text-primary)] hover:text-[var(--bg-page)] transition-colors"
                 >
                   Place Order via WhatsApp
                 </a>
               ) : (
                 <button
                   type="button"
+                  data-testid="copy-order-summary-btn"
                   onClick={handleCopySummary}
-                  className="w-full inline-flex items-center justify-center py-4 px-6 bg-[var(--text-primary)] text-[var(--bg-page)] text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-[var(--brass)] hover:text-white transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center py-3.5 px-6 border border-[var(--border-strong)] text-[var(--text-primary)] text-[11px] tracking-[0.18em] uppercase font-medium hover:bg-[var(--text-primary)] hover:text-[var(--bg-page)] transition-colors cursor-pointer"
                 >
                   {copied ? 'Order Summary Copied' : 'Copy Order Summary for Boutique'}
                 </button>
@@ -270,7 +284,7 @@ export function CartDrawer({ theme }: CartDrawerProps) {
               <button
                 type="button"
                 onClick={clearCart}
-                className="w-full py-2.5 text-[11px] tracking-[0.18em] uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="w-full py-2 text-[11px] tracking-[0.18em] uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 Clear Bag
               </button>

@@ -116,6 +116,28 @@ body {
   transform: translate3d(0, 0, 0);
 }
 
+@keyframes petalBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.petal-breathe {
+  animation: petalBreathe 7.5s ease-in-out infinite;
+}
+
+.petal-breathe-slow {
+  animation: petalBreathe 10s ease-in-out infinite;
+}
+
+html.tab-hidden .petal-breathe,
+html.tab-hidden .petal-breathe-slow {
+  animation-play-state: paused;
+}
+
 /* Focus visibility */
 :focus-visible {
   outline: 1.5px solid var(--brass);
@@ -129,7 +151,9 @@ body {
   }
 
   .animate-fade-slide-up,
-  .animate-bag-pop {
+  .animate-bag-pop,
+  .petal-breathe,
+  .petal-breathe-slow {
     animation: none !important;
   }
 

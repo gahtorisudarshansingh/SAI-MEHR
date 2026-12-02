@@ -111,7 +111,7 @@ export function ProductCard({
           </h3>
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-1">
+        <div className="flex items-center justify-between gap-3 pt-1.5">
           <span className="text-[14px] font-normal text-[var(--text-secondary)] tabular-nums">
             {formatInr(product.price)}
           </span>
@@ -120,9 +120,13 @@ export function ProductCard({
             type="button"
             onClick={handleAdd}
             aria-label={`Add ${product.name} to bag`}
-            className="text-[11px] tracking-[0.16em] uppercase text-[var(--text-primary)] pb-0.5 border-b border-[var(--border-strong)] hover:border-[var(--brass)] hover:text-[var(--brass)] transition-colors cursor-pointer whitespace-nowrap"
+            className={`text-[10px] sm:text-[11px] tracking-[0.15em] uppercase transition-colors cursor-pointer whitespace-nowrap px-3 py-1.5 sm:px-0 sm:py-0.5 border sm:border-0 sm:border-b ${
+              added
+                ? 'border-[var(--olive)] bg-[var(--olive)] text-white sm:bg-transparent sm:text-[var(--olive)]'
+                : 'border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--brass)] hover:text-[var(--brass)]'
+            }`}
           >
-            {added ? 'Added' : 'Add'}
+            {added ? 'Added' : 'Add to Bag'}
           </button>
         </div>
       </div>

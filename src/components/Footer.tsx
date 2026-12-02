@@ -50,6 +50,9 @@ export function Footer() {
               <a href="#story" className="hover:text-white transition-colors w-fit">
                 The Atelier Story
               </a>
+              <a href="#reviews" className="hover:text-white transition-colors w-fit">
+                Client Reviews
+              </a>
               <a href="#visit" className="hover:text-white transition-colors w-fit">
                 Visit Ludhiana
               </a>
